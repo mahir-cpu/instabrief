@@ -98,7 +98,7 @@ def _claude_filter_meetings(company_name, matched_meetings):
     try:
         filter_response = ai_client.messages.create(
             model="claude-sonnet-5-5",
-            max_tokens=256,
+            max_tokens=4096,
             messages=[{
                 "role": "user",
                 "content": "Which of these meetings are specifically about " + company_name + "? A meeting is relevant ONLY if it is a meeting WITH " + company_name + " or directly about " + company_name + ". Meetings that happen to have a " + company_name + " employee attending but are about a different company are NOT relevant. Return ONLY a JSON array of index numbers.\n\n" + titles_list
