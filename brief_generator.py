@@ -1,3 +1,4 @@
+import re
 import json
 import os
 import time
@@ -118,7 +119,7 @@ def generate_brief(company_name, parent_context="", attendees="", email_context=
         try:
             print("Opus brief generation attempt " + str(attempt + 1) + " for " + company_name + "...")
             response = client.messages.create(
-                model="claude-opus-4-6",
+                model="claude-opus-5-5",
                 max_tokens=16000,
                 thinking={"type": "adaptive"},
                 system=SYSTEM_PROMPT,
@@ -160,6 +161,8 @@ def generate_brief(company_name, parent_context="", attendees="", email_context=
     if text.endswith("```"):
         text = text[:-3]
     text = text.strip()
+    # Opus 5.5 with web search wraps cited text in <cite index="..."> tags; strip them before building the DOCX.
+    text = re.sub(r'[<(]cite index=\\?"[^"\\]*\\?">', "", text).replace("</cite>", "")
 
     try:
         return json.loads(text)

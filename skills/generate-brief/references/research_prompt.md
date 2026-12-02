@@ -113,7 +113,7 @@ Research each person. Find their LinkedIn, current role, education, career histo
 
 ## API Configuration
 
-- Model: `claude-opus-4-6` (preferred) or `claude-sonnet-5-5`
+- Model: `claude-opus-5-5` (preferred) or `claude-sonnet-5-5`
 - Max tokens: 16000
 - Thinking: `{"type": "adaptive"}`
 - Tools: `[{"type": "web_search_20250305", "name": "web_search"}]`
