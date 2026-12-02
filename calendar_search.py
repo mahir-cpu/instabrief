@@ -106,7 +106,7 @@ def search_calendar_for_company(company_name):
     events_text = "\n".join(event_summaries)
 
     response = ai_client.messages.create(
-        model="claude-sonnet-4-5-20250929",
+        model="claude-sonnet-5-5",
         max_tokens=1024,
         messages=[{
             "role": "user",
@@ -114,7 +114,7 @@ def search_calendar_for_company(company_name):
         }],
     )
 
-    text = response.content[0].text.strip()
+    text = "".join(block.text for block in response.content if block.type == "text").strip()
     if text.startswith("```"):
         text = text.split("\n", 1)[1] if "\n" in text else text[3:]
     if text.endswith("```"):

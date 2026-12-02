@@ -6,7 +6,7 @@ client = anthropic.Anthropic(timeout=120)
 
 def search_companies(query: str) -> list[dict]:
     response = client.messages.create(
-        model="claude-sonnet-4-5-20250929",
+        model="claude-sonnet-5-5",
         max_tokens=1024,
         tools=[{"type": "web_search_20250305", "name": "web_search"}],
         messages=[{

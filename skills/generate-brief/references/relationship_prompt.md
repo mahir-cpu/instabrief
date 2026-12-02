@@ -5,7 +5,7 @@ from the transcripts. This turns a "cold" brief into a "warm" brief.
 
 ## System Setup
 
-Use `claude-sonnet-4-5-20250929` with max_tokens=8000.
+Use `claude-sonnet-5-5` with max_tokens=8000.
 
 ## User Message Template
 
