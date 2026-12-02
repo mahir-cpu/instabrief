@@ -114,7 +114,7 @@ def search_calendar_for_company(company_name):
         }],
     )
 
-    text = response.content[0].text.strip()
+    text = "".join(block.text for block in response.content if block.type == "text").strip()
     if text.startswith("```"):
         text = text.split("\n", 1)[1] if "\n" in text else text[3:]
     if text.endswith("```"):

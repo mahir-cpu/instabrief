@@ -104,7 +104,7 @@ def _claude_filter_meetings(company_name, matched_meetings):
                 "content": "Which of these meetings are specifically about " + company_name + "? A meeting is relevant ONLY if it is a meeting WITH " + company_name + " or directly about " + company_name + ". Meetings that happen to have a " + company_name + " employee attending but are about a different company are NOT relevant. Return ONLY a JSON array of index numbers.\n\n" + titles_list
             }],
         )
-        filter_text = filter_response.content[0].text.strip()
+        filter_text = "".join(block.text for block in filter_response.content if block.type == "text").strip()
         if filter_text.startswith("```"):
             filter_text = filter_text.split("\n", 1)[1] if "\n" in filter_text else filter_text[3:]
         if filter_text.endswith("```"):
@@ -268,7 +268,7 @@ EMAIL INTEGRATION RULES:
         }],
     )
 
-    text = response.content[0].text.strip()
+    text = "".join(block.text for block in response.content if block.type == "text").strip()
     if text.startswith("```"):
         text = text.split("\n", 1)[1] if "\n" in text else text[3:]
     if text.endswith("```"):
