@@ -106,7 +106,7 @@ def search_calendar_for_company(company_name):
     events_text = "\n".join(event_summaries)
 
     response = ai_client.messages.create(
-        model="claude-sonnet-4-5-20250929",
+        model="claude-sonnet-5-5",
         max_tokens=1024,
         messages=[{
             "role": "user",

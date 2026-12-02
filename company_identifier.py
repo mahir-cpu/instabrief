@@ -58,7 +58,7 @@ def identify_company_from_meeting(title, external_attendees):
 
     try:
         response = client.messages.create(
-            model="claude-sonnet-4-5-20250929",
+            model="claude-sonnet-5-5",
             max_tokens=256,
             messages=[{"role": "user", "content": prompt}],
         )

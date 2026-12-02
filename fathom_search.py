@@ -97,7 +97,7 @@ def _claude_filter_meetings(company_name, matched_meetings):
 
     try:
         filter_response = ai_client.messages.create(
-            model="claude-sonnet-4-5-20250929",
+            model="claude-sonnet-5-5",
             max_tokens=256,
             messages=[{
                 "role": "user",
@@ -260,7 +260,7 @@ EMAIL INTEGRATION RULES:
 - Do NOT create separate email sections. Integrate email insights INTO the existing sections alongside Fathom data."""
 
     response = ai_client.messages.create(
-        model="claude-sonnet-4-5-20250929",
+        model="claude-sonnet-5-5",
         max_tokens=8000,
         messages=[{
             "role": "user",
